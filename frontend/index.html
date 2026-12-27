@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Applylog — Internship Tracker</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Main Header -->
+    
+<!-- Main Header -->
+<header>
+
+    <div class="logo">
+        APPLYLOG<span>.</span>
+    </div>
+
+    <nav>
+        <a href="#" class="active">Dashboard</a>
+        <a href="#applications">Applications</a>
+    </nav>
+
+    <div class="header-right">
+
+        <div class="header-note">
+            MY INTERNSHIP JOURNAL
+        </div>
+
+        <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Switch to night theme"
+            title="Switch theme"
+        >
+            <span class="moon-icon">&#9790;</span>
+            <span class="sun-icon">&#9728;</span>
+        </button>
+
+    </div>
+
+</header>
+
+
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Page Introduction -->
+        <section class="page-intro">
+            <div>
+                <p class="eyebrow">APPLICATION MANAGER</p>
+                <h1>Your internship journey.</h1>
+                <p class="subtitle">
+                    Keep track of opportunities, applications and outcomes.
+                </p>
+            </div>
+
+            <button id="add-application-btn">
+                + Add application
+            </button>
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="statistics">
+
+            <div class="stat-item">
+                <p>Total applications</p>
+                <h2 id="total-applications">0</h2>
+            </div>
+
+            <div class="stat-item">
+                <p>Interviews</p>
+                <h2 id="total-interviews">0</h2>
+            </div>
+
+            <div class="stat-item">
+                <p>Offers</p>
+                <h2 id="total-offers">0</h2>
+            </div>
+
+            <div class="stat-item">
+                <p>Rejections</p>
+                <h2 id="total-rejections">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Application Section -->
+        <section id="applications">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR RECORDS</p>
+                    <h2>Applications</h2>
+                </div>
+            </div>
+
+
+            <!-- Search and Filter -->
+            <div class="application-controls">
+
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search company or role..."
+                >
+
+                <select id="status-filter">
+                    <option value="all">All statuses</option>
+                    <option value="Applied">Applied</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Offer">Offer</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+
+            </div>
+
+
+            <!-- Add Application Form -->
+            <form id="application-form">
+
+                <h3>Add an application</h3>
+
+                <div>
+                    <label for="company">Company name</label>
+                    <input
+                        type="text"
+                        id="company"
+                        name="company"
+                        placeholder="e.g. Microsoft"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="role">Job role</label>
+                    <input
+                        type="text"
+                        id="role"
+                        name="role"
+                        placeholder="e.g. Web Development Intern"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="status">Application status</label>
+                    <select id="status" name="status" required>
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Offer">Offer</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="deadline">Application deadline</label>
+                    <input
+                        type="date"
+                        id="deadline"
+                        name="deadline"
+                    >
+                </div>
+
+                <div>
+                    <label for="application-url">Application URL</label>
+                    <input
+                        type="url"
+                        id="application-url"
+                        name="applicationUrl"
+                        placeholder="https://example.com"
+                    >
+                </div>
+
+                <button type="submit">Save application</button>
+
+            </form>
+
+
+            <!-- Applications Table -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Deadline</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="application-list">
+
+                        <tr>
+                            <td colspan="5">
+                                No applications yet. Add your first opportunity.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript Files -->
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>
